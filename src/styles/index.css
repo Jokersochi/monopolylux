@@ -1,0 +1,76 @@
+@import "./themes.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cell-border: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(251, 191, 36, 0.18), transparent 55%),
+    linear-gradient(135deg, #020617 0%, #1c1917 35%, #0b1120 100%);
+  background-attachment: fixed;
+  color: rgb(var(--text-primary));
+}
+
+/* Базовые люксовые панели и кнопки */
+@layer components {
+  .lux-panel {
+    @apply bg-panel/80 border border-lux-border/40 rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.65)] backdrop-blur-md;
+  }
+
+  .lux-panel-soft {
+    @apply bg-panel/70 border border-stone-700/60 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.55)] backdrop-blur;
+  }
+
+  .lux-btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-semibold text-stone-900 bg-[rgb(var(--button-primary))] hover:bg-[rgb(var(--button-primary-hover))] hover:shadow-[0_12px_36px_rgba(250,204,21,0.5)] shadow-[0_10px_30px_rgba(250,204,21,0.45)] transition duration-200;
+  }
+
+  .lux-btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-medium bg-panel/60 text-text-primary border border-stone-600 hover:bg-panel-hover/80 hover:border-stone-500 transition duration-200;
+  }
+
+  .lux-panel-enter {
+    animation: lux-panel-enter 0.35s ease-out;
+  }
+}
+
+@keyframes lux-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Стилизованный скроллбар под тёмную тему */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.8) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #4b5563, #fbbf24);
+  border-radius: 999px;
+}

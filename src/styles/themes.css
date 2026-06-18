@@ -1,0 +1,42 @@
+/* Тема по умолчанию — тёмная (дерево, кожа, металл) */
+:root,
+[data-theme="dark"] {
+  --bg-page: 41 37 36; /* stone-800 */
+  --bg-panel: 68 64 60; /* stone-600 */
+  --bg-panel-hover: 87 83 78; /* stone-500 */
+  --text-primary: 245 245 244; /* stone-100 */
+  --text-secondary: 214 211 209; /* stone-200 */
+  --text-accent: 251 191 36; /* amber-400 */
+  --board-wood: #6b4423;
+  --board-wood-light: #8b6914;
+  --board-leather: #3d2914;
+  --cell-border: rgba(255, 255, 255, 0.1);
+  --button-primary: 245 158 11; /* amber-500 */
+  --button-primary-hover: 251 191 36; /* amber-400 */
+}
+
+[data-theme="light"] {
+  --bg-page: 250 250 249; /* stone-50 */
+  --bg-panel: 231 229 228; /* stone-200 */
+  --bg-panel-hover: 214 211 209; /* stone-300 */
+  --text-primary: 28 25 23; /* stone-800 */
+  --text-secondary: 68 64 60; /* stone-600 */
+  --text-accent: 180 83 9; /* amber-700 */
+  --board-wood: #a16207;
+  --board-wood-light: #ca8a04;
+  --board-leather: #57534e;
+  --cell-border: rgba(0, 0, 0, 0.15);
+  --button-primary: 217 119 6; /* amber-600 */
+  --button-primary-hover: 180 83 9; /* amber-700 */
+}
+
+/* Упрощение анимаций при запросе пользователя */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

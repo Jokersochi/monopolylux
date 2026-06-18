@@ -1,0 +1,11 @@
+{
+  "name": "Монополия Люкс",
+  "short_name": "Monopoly Lux",
+  "description": "Классическая Монополия в премиум-оформлении",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0a0f",
+  "theme_color": "#facc6b",
+  "orientation": "any",
+  "lang": "ru"
+}
