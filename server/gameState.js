@@ -8,8 +8,10 @@ import {
     getMortgageValue,
     getRedeemCost,
     GO_PASS_REWARD,
+    GO_PASS_REWARD_FAST,
     HOUSE_COST_BY_GROUP,
     STARTING_MONEY,
+    STARTING_MONEY_FAST,
 } from "./constants.js";
 
 function createBoardState() {
@@ -88,7 +90,6 @@ export function applyTradeAccept(state) {
   if (fromIdx < 0 || toIdx < 0) return st;
   const from = st.players[fromIdx];
   const to = st.players[toIdx];
-  const offerNet = trade.offerMoney - trade.requestMoney;
   if (from.money < trade.offerMoney || to.money < trade.requestMoney) return st;
   trade.offerProperties.forEach((cellIndex) => {
     if (st.boardState[cellIndex]?.ownerId === trade.fromPlayerId) {

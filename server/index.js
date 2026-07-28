@@ -52,11 +52,6 @@ app.get("*", (req, res) => {
   res.sendFile(path.join(distPath, "index.html"));
 });
 
-function getRoom(socket) {
-  const roomId = Array.from(socket.rooms).find((r) => r !== socket.id);
-  return roomId ? rooms.get(roomId) : null;
-}
-
 function getPlayerId(room, socketId) {
   if (!room?.slots) return null;
   return (
