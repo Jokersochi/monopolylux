@@ -1,8 +1,7 @@
 name: CI
 
 permissions:
-  contents: read
-  pull-requests: write
+  contents: write
 
 on:
   push:
@@ -15,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -22,36 +23,28 @@ jobs:
           node-version: "22"
           cache: "npm"
 
-      - name: Capture client install
+      - name: Verify or repair lockfile
+        shell: bash
         run: |
-          set +e
-          npm ci > /tmp/npm-ci.log 2>&1
-          echo $? > /tmp/npm-ci.status
-          exit 0
-
-      - name: Publish install diagnostics
-        if: github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          status=$(cat /tmp/npm-ci.status)
-          tail -n 40 /tmp/npm-ci.log > /tmp/npm-ci.tail
-          {
-            echo '### npm ci diagnostics'
-            echo
-            echo "Exit code: $status"
-            echo
-            echo '```text'
-            cat /tmp/npm-ci.tail
-            echo '```'
-          } > /tmp/npm-ci-comment.md
-          gh pr comment "$PR_NUMBER" --body-file /tmp/npm-ci-comment.md
-
-      - name: Fail on client install errors
-        run: |
-          status=$(cat /tmp/npm-ci.status)
-          test "$status" -eq 0
+          if npm ci; then
+            exit 0
+          fi
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "package-lock.json is not reproducible; refusing to mutate protected branch"
+            exit 1
+          fi
+          npm install --package-lock-only --ignore-scripts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "npm ci failed but lockfile regeneration produced no change"
+            exit 1
+          fi
+          git commit -m "chore: regenerate npm lockfile for clean installs"
+          git push origin HEAD:${{ github.head_ref }}
+          echo "Lockfile repaired on PR branch; the updated PR will run CI again."
+          exit 1
 
       - name: Lint
         run: npm run lint
