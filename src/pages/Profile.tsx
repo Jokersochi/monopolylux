@@ -1,5 +1,5 @@
 import { useLocale } from "@/contexts/LocaleContext";
-import { getCoins, getInventory, getProfile, setProfile } from "@/lib/profile";
+import { getCoins, getProfile, setProfile } from "@/lib/profile";
 import { isSoundEnabled, setSoundEnabled } from "@/lib/sound";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -8,7 +8,6 @@ export function Profile() {
   const { messages, locale, setLocale } = useLocale();
   const [profile, setProfileState] = useState(getProfile());
   const [coins, setCoinsState] = useState(getCoins());
-  const [inventory] = useState(getInventory());
   const [soundOn, setSoundOn] = useState(isSoundEnabled());
   const [editing, setEditing] = useState(false);
   const [nick, setNick] = useState(profile.nickname);

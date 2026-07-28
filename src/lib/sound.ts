@@ -1,5 +1,4 @@
 const SOUND_ENABLED_KEY = "monopolylux_sound";
-const REDUCED_MOTION_KEY = "monopolylux_reduced_motion";
 
 export function isSoundEnabled(): boolean {
   try {

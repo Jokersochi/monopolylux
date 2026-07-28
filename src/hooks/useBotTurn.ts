@@ -20,7 +20,7 @@ export function useBotTurn(roomId: string | undefined, onRoll: () => void) {
     resolveChanceOrChest,
     rollFromJail,
     payJailFine,
-    useJailCard,
+    useJailCard: playJailCard,
   } = useGameStore();
 
   const currentPlayer = players[currentPlayerIndex];
@@ -35,7 +35,7 @@ export function useBotTurn(roomId: string | undefined, onRoll: () => void) {
       if (currentPlayer?.inJail) {
         if (currentPlayer.money >= 50 && Math.random() > 0.5) payJailFine();
         else if (currentPlayer.getOutOfJailFreeCards > 0 && Math.random() > 0.5)
-          useJailCard();
+          playJailCard();
         else rollFromJail();
       } else {
         onRoll();
@@ -51,7 +51,7 @@ export function useBotTurn(roomId: string | undefined, onRoll: () => void) {
     currentPlayer?.getOutOfJailFreeCards,
     onRoll,
     payJailFine,
-    useJailCard,
+    playJailCard,
     rollFromJail,
   ]);
 

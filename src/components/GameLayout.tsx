@@ -57,7 +57,7 @@ export function GameLayout() {
     reset,
     rollFromJail,
     payJailFine,
-    useJailCard,
+    useJailCard: playJailCard,
     passBuy,
     payRent,
     payTax,
@@ -126,7 +126,7 @@ export function GameLayout() {
   };
   const handleJailCard = () => {
     if (roomId) emitUseJailCard(roomId);
-    else useJailCard();
+    else playJailCard();
   };
 
   const canRoll = phase === "idle" || phase === "rolling";
