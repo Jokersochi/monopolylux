@@ -31,6 +31,8 @@ export function createRoom(
   ok: boolean;
   roomId?: string;
   playerId?: string;
+  slots?: Record<string, { name?: string; isBot?: boolean; socketId?: string | null }>;
+  playerOrder?: string[];
   error?: string;
 }> {
   return new Promise((resolve) => {
@@ -55,6 +57,8 @@ export function joinRoom(
   roomId?: string;
   playerId?: string;
   state?: GameState;
+  slots?: Record<string, { name?: string; isBot?: boolean; socketId?: string | null }>;
+  playerOrder?: string[];
   error?: string;
 }> {
   return new Promise((resolve) => {
