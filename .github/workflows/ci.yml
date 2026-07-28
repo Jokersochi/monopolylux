@@ -1,5 +1,9 @@
 name: CI
 
+permissions:
+  contents: read
+  pull-requests: write
+
 on:
   push:
     branches: [main, master]
@@ -18,8 +22,36 @@ jobs:
           node-version: "22"
           cache: "npm"
 
-      - name: Install client dependencies
-        run: npm ci
+      - name: Capture client install
+        run: |
+          set +e
+          npm ci > /tmp/npm-ci.log 2>&1
+          echo $? > /tmp/npm-ci.status
+          exit 0
+
+      - name: Publish install diagnostics
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          status=$(cat /tmp/npm-ci.status)
+          tail -n 40 /tmp/npm-ci.log > /tmp/npm-ci.tail
+          {
+            echo '### npm ci diagnostics'
+            echo
+            echo "Exit code: $status"
+            echo
+            echo '```text'
+            cat /tmp/npm-ci.tail
+            echo '```'
+          } > /tmp/npm-ci-comment.md
+          gh pr comment "$PR_NUMBER" --body-file /tmp/npm-ci-comment.md
+
+      - name: Fail on client install errors
+        run: |
+          status=$(cat /tmp/npm-ci.status)
+          test "$status" -eq 0
 
       - name: Lint
         run: npm run lint
