@@ -2,7 +2,20 @@ import { en } from "./locales/en";
 import { ru } from "./locales/ru";
 
 export type Locale = "ru" | "en";
-export type Messages = typeof ru;
+
+type WidenLocaleLiterals<T> = T extends string
+  ? string
+  : T extends number
+    ? number
+    : T extends boolean
+      ? boolean
+      : T extends readonly (infer U)[]
+        ? readonly WidenLocaleLiterals<U>[]
+        : T extends object
+          ? { [K in keyof T]: WidenLocaleLiterals<T[K]> }
+          : T;
+
+export type Messages = WidenLocaleLiterals<typeof ru>;
 
 const messages: Record<Locale, Messages> = { ru, en };
 
